@@ -55,7 +55,7 @@ Abra o PowerShell na pasta onde deseja baixar o projeto e execute os comandos ab
 git clone https://github.com/JhemersonLincon/timber_detection.git
 
 # Entra na pasta do projeto recém-baixada 
-cd timber
+cd timber_detection
 ```
 
 ### 2. Configurar o ambiente no Windows (PowerShell)
