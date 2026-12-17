@@ -1,4 +1,4 @@
-# Detecção e Medição de Toras de Madeira (`timber_log_test`)
+# Detecção e Medição de Toras de Madeira (`timber_detection`)
 
 Projeto em Python para **detecção, contagem e estimativa de diâmetro (em pixels)** de toras de madeira em imagens de pilhas, utilizando um modelo **YOLO** (`ultralytics`) com pesos pré-treinados em `weights/best.pt`.
 
@@ -52,10 +52,10 @@ Abra o PowerShell na pasta onde deseja baixar o projeto e execute os comandos ab
 
 ```powershell
 # Baixa o código do repositório no GitHub 
-git clone https://github.com/JhemersonLincon/timber.git
+git clone https://github.com/JhemersonLincon/timber_detection.git
 
 # Entra na pasta do projeto recém-baixada 
-cd timber
+cd timber_detection
 ```
 
 ### 2. Configurar o ambiente no Windows (PowerShell)
