@@ -52,7 +52,7 @@ Abra o PowerShell na pasta onde deseja baixar o projeto e execute os comandos ab
 
 ```powershell
 # Baixa o código do repositório no GitHub 
-git clone https://github.com/JhemersonLincon/timber.git
+git clone https://github.com/JhemersonLincon/timber_detection.git
 
 # Entra na pasta do projeto recém-baixada 
 cd timber
