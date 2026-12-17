@@ -12,17 +12,31 @@ Ao final da execução, o pipeline gera:
 ## Estrutura do Projeto
 
 ```text
-timber_log_test/
-├── main.py                 # Script principal do pipeline de inferência e métricas
-├── requirements.txt        # Dependências Python do projeto
+timber_detection/
+├── pyproject.toml                     # Configuração do pacote (layout src/) e CLI
+├── main.py                            # Atalho de compatibilidade que chama o pacote
+├── requirements.txt                   # Dependências Python fixadas do projeto
 ├── weights/
-│   └── best.pt             # Pesos do modelo YOLO treinado
+│   └── best.pt                        # Pesos do modelo YOLO treinado
 ├── src/
-│   ├── inference.py        # Configuração e execução da predição com YOLO
-│   └── utils.py            # Parsing de argumentos (--path) e plotagem de histogramas
+│   └── timber_detection/              # Pacote Python principal
+│       ├── __init__.py                # API pública do pacote
+│       ├── __main__.py                # CLI (`python -m timber_detection {image,video} [source]`)
+│       ├── core/                      # Núcleo compartilhado entre imagem e vídeo
+│       │   ├── __init__.py
+│       │   ├── model.py               # BaseDetector e carregamento do modelo YOLO
+│       │   ├── metrics.py             # Cálculo de diâmetros e anotação visual
+│       │   ├── paths.py               # Caminhos padrão e resolução de diretórios
+│       │   └── plotting.py            # Geração de histogramas e gráficos
+│       ├── image/                     # Detector para imagens e diretórios de imagens
+│       │   ├── __init__.py
+│       │   └── detector.py            # Classe ImageDetector
+│       └── video/                     # Detector para arquivos de vídeo
+│           ├── __init__.py
+│           └── detector.py            # Classe VideoDetector
 └── data/
-    ├── test_images/        # Padrão recomendado para armazenar imagens
-    └── results/            # Resultados gerados pela execução
+    ├── test_images/                   # Padrão recomendado para armazenar imagens
+    └── results/                       # Resultados gerados pela execução
         ├── imagens_rotuladas/
         ├── metrics.csv
         └── distribuicao_geral.png
@@ -58,8 +72,9 @@ python -m venv .venv
 # Atualiza o gerenciador de pacotes pip
 python -m pip install --upgrade pip
 
-# Instala todas as bibliotecas necessárias 
+# Instala todas as bibliotecas necessárias e o pacote local em modo editável
 pip install -r requirements.txt
+pip install -e . --no-deps
 ```
 
 ---
@@ -79,15 +94,24 @@ Boas práticas para as imagens de entrada:
 Para executar os comandos abaixo, **é preciso estar na raiz do projeto (`timber/`, aberta com o `cd`)** e ter o ambiente virtual ativado (`.venv` visível no início da linha do terminal). O parâmetro `--path` espera um **caminho relativo à raiz do projeto**:
 
 ```powershell
-# Executa a detecção usando as imagens da pasta data/novas_imagens
-python main.py --path data/novas_imagens
+# Executa a detecção de imagens apontando para data/novas_imagens
+python -m timber_detection image data/novas_imagens
+
+# Ou diretamente pelo comando CLI instalado com o pacote
+timber-detection image data/novas_imagens
+
+# Executa a detecção em vídeo
+python -m timber_detection video data/meu_video.mp4
+
+# Também funciona via main.py na raiz
+python main.py image data/novas_imagens
 ```
 
-Se as suas imagens estiverem na pasta padrão (`data/test_images/`), não é necessário passar `--path`:
+Se as suas imagens estiverem na pasta padrão (`data/test_images/`), não é necessário passar `source`:
 
 ```powershell
 # Executa a detecção usando a pasta padrão data/test_images/
-python main.py
+python -m timber_detection image
 ```
 
 ### 3. Inspecione os resultados gerados
@@ -118,9 +142,9 @@ Ao concluir, verifique os arquivos em `data/results/`:
 - **Unidade de medida:** todos os valores de diâmetro são em **pixels (`px`)**, variando conforme a resolução da câmera e a distância até a pilha.
 - **Backup de resultados anteriores:** a pasta de saída `data/results/` é fixa. Antes de rodar um novo teste, salve ou mova os arquivos anteriores de `data/results/` se quiser preservá-los (especialmente `metrics.csv`, `distribuicao_geral.png` e `imagens_rotuladas/`).
 - **Imagens sem toras detectadas:** o pipeline atual assume que as imagens contêm toras detectáveis. Evite incluir fotos vazias ou sem toras visíveis no lote de teste para não gerar erro ou valores nulos no histograma.
-- **Ajuste de sensibilidade (opcional):** os parâmetros do modelo ficam em `src/inference.py`:
+- **Ajuste de sensibilidade (opcional):** os parâmetros padrão do modelo ficam em `src/timber_detection/core/model.py` (e também podem ser passados por CLI via `--imgsz`, `--conf`, `--max-det` e `--batch`):
   - `imgsz=640` — resolução de inferência
   - `conf=0.4` — limiar mínimo de confiança
-  - `max_det=1680` — número máximo de detecções por imagem
-  - `batch=4` — tamanho do lote
-  Caso novas imagens tenham muitas toras pequenas ou iluminação muito distinta, você pode ajustar `conf` ou `imgsz` em `src/inference.py`.
+  - `max_det=1680` — número máximo de detecções por imagem/frame
+  - `batch=4` — tamanho do lote (modo imagem)
+  Caso novas imagens tenham muitas toras pequenas ou iluminação muito distinta, você pode ajustar esses argumentos na linha de comando ou em `src/timber_detection/core/model.py`.

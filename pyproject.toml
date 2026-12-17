@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools >= 77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "timber-detection"
+version = "0.1.0"
+description = "Detecção, contagem e estimativa de diâmetro de toras de madeira com YOLO."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+    { name = "Jhemerson Lincon" },
+]
+dependencies = [
+    "matplotlib",
+    "numpy",
+    "opencv-python",
+    "pandas",
+    "ultralytics",
+]
+
+[project.urls]
+Repository = "https://github.com/JhemersonLincon/timber"
+
+[project.scripts]
+timber-detection = "timber_detection.__main__:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
