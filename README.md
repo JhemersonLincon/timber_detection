@@ -1,4 +1,4 @@
-# Detecção e Medição de Toras de Madeira (`timber_log_test`)
+# Detecção e Medição de Toras de Madeira (`timber_detection`)
 
 Projeto em Python para **detecção, contagem e estimativa de diâmetro (em pixels)** de toras de madeira em imagens de pilhas, utilizando um modelo **YOLO** (`ultralytics`) com pesos pré-treinados em `weights/best.pt`.
 
