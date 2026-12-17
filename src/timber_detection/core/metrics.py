@@ -71,13 +71,13 @@ def annotate_result(
         line_width=line_width,
     )
 
-    cv.putText(
-        annotated_image,
-        f"Toras: {num_toras}",
-        (40, 120),
-        cv.FONT_HERSHEY_COMPLEX_SMALL,
-        3,
-        (255, 0, 0),
-        2,
-    )
+    # cv.putText(
+    #     annotated_image,
+    #     f"Toras: {num_toras}",
+    #     (40, 120),
+    #     cv.FONT_HERSHEY_COMPLEX_SMALL,
+    #     3,
+    #     (255, 0, 0),
+    #     2,
+    # )
     return annotated_image
